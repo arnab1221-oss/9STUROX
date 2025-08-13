@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Delivery Address</title>
+<style>
+body {font-family: Arial, sans-serif; margin:0; background:linear-gradient(135deg,#ff9966,#ff5e62); color:white;}
+header {background:#bf360c; padding:20px; text-align:center; font-size:2em; font-weight:bold;}
+nav {background:#e64a19; display:flex; flex-wrap:wrap; justify-content:center;}
+nav a {color:#ffe0b2; text-decoration:none; padding:15px 20px; display:block;}
+nav a:hover {background:#ff8a65; color:white;}
+main {padding:20px; text-align:center;}
+form {background:rgba(255,255,255,0.1); padding:20px; border-radius:10px; display:inline-block;}
+textarea, button {margin:10px 0; padding:10px; border:none; border-radius:5px;}
+button {background:#ff8a65; color:white; cursor:pointer;}
+button:hover {background:#ff7043;}
+footer {background:#bf360c; padding:10px; text-align:center; font-size:0.9em; color:#ccc;}
+</style>
+</head>
+<body>
+<header>Enter Delivery Address</header>
+<nav>
+  <a href="index.html">Home</a>
+  <a href="upload.html">Upload</a>
+  <a href="printorder.html">Print Order</a>
+  <a href="delivery.html">Delivery Address</a>
+  <a href="payment.html">Payment</a>
+</nav>
+<main>
+  <form onsubmit="sendAddress(); return false;">
+    <textarea id="address" placeholder="Enter your delivery address" required></textarea><br>
+    <button type="submit">Submit Address</button>
+  </form>
+</main>
+<footer>Contact: sturox528@gmail.com</footer>
+<script>
+function sendAddress() {
+  let addr = document.getElementById('address').value;
+  let msg = `Delivery address: ${addr}`;
+  let numbers = ['918972548589','916289278035','917044111285'];
+  numbers.forEach(num => {
+    let url = `https://wa.me/${num}?text=${encodeURIComponent(msg)}`;
+    window.open(url, '_blank');
+  });
+}
+</script>
+</body>
+</html>

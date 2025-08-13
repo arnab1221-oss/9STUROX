@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Payment</title>
+<style>
+body {font-family: Arial, sans-serif; margin:0; background:linear-gradient(135deg,#11998e,#38ef7d); color:white; text-align:center;}
+header {background:#00695c; padding:20px; font-size:2em; font-weight:bold;}
+nav {background:#00796b; display:flex; flex-wrap:wrap; justify-content:center;}
+nav a {color:#b2dfdb; text-decoration:none; padding:15px 20px; display:block;}
+nav a:hover {background:#4db6ac; color:white;}
+main {padding:20px;}
+img {max-width:300px; margin:20px auto; display:block;}
+button {background:#4db6ac; color:white; border:none; padding:15px 30px; border-radius:5px; cursor:pointer; font-size:1.2em;}
+button:hover {background:#26a69a;}
+footer {background:#00695c; padding:10px; text-align:center; font-size:0.9em; color:#ccc;}
+</style>
+</head>
+<body>
+<header>Payment</header>
+<nav>
+  <a href="index.html">Home</a>
+  <a href="upload.html">Upload</a>
+  <a href="printorder.html">Print Order</a>
+  <a href="delivery.html">Delivery Address</a>
+  <a href="payment.html">Payment</a>
+</nav>
+<main>
+  <h2>Scan the QR Code to Pay</h2>
+  <img src="qr.png" alt="QR Code">
+  <p>UPI ID: <strong>8972548584@ibl</strong></p>
+  <button onclick="window.location.href='upi://pay?pa=8972548584@ibl&pn=Arnab%20Bhuniya&cu=INR'">Pay Now</button>
+</main>
+<footer>Contact: sturox528@gmail.com</footer>
+</body>
+</html>

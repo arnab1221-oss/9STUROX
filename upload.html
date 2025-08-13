@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Upload Files</title>
+<style>
+body {font-family: Arial, sans-serif; margin:0; background:linear-gradient(135deg,#ff512f,#dd2476); color:white;}
+header {background:#880e4f; padding:20px; text-align:center; font-size:2em; font-weight:bold;}
+nav {background:#ad1457; display:flex; flex-wrap:wrap; justify-content:center;}
+nav a {color:#f8bbd0; text-decoration:none; padding:15px 20px; display:block;}
+nav a:hover {background:#f06292; color:white;}
+main {padding:20px; text-align:center;}
+form {background:rgba(255,255,255,0.1); padding:20px; border-radius:10px; display:inline-block;}
+input, button {margin:10px 0; padding:10px; border:none; border-radius:5px;}
+button {background:#f06292; color:white; cursor:pointer;}
+button:hover {background:#ec407a;}
+footer {background:#880e4f; padding:10px; text-align:center; font-size:0.9em; color:#ccc;}
+</style>
+</head>
+<body>
+<header>Upload Your Files</header>
+<nav>
+  <a href="index.html">Home</a>
+  <a href="upload.html">Upload</a>
+  <a href="printorder.html">Print Order</a>
+  <a href="delivery.html">Delivery Address</a>
+  <a href="payment.html">Payment</a>
+</nav>
+<main>
+  <form onsubmit="sendToWhatsApp(); return false;">
+    <h2>Select Your File</h2>
+    <input type="file" required><br>
+    <input type="text" id="name" placeholder="Your Name" required><br>
+    <button type="submit">Send</button>
+  </form>
+</main>
+<footer>Contact: sturox528@gmail.com</footer>
+<script>
+function sendToWhatsApp() {
+  let name = document.getElementById('name').value;
+  let msg = `New file uploaded by: ${name}`;
+  let numbers = ['918972548589','916289278035','917044111285'];
+  numbers.forEach(num => {
+    let url = `https://wa.me/${num}?text=${encodeURIComponent(msg)}`;
+    window.open(url, '_blank');
+  });
+}
+</script>
+</body>
+</html>
